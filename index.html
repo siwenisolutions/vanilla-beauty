@@ -1,3 +1,10 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="format-detection" content="telephone=no">
 <title>Vanilla Beauty</title>
 <meta name="claude:search" content="A responsive online store for Vanilla Beauty and Skincare with a home page, a filterable shop, product detail pages, a cart drawer and a skincare guide quiz. Soft dusty mauve and rose gradients with real photography. Also called a cosmetics e-commerce storefront.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -17,13 +24,14 @@
   --r:22px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background-color:var(--bg);background-image:var(--bg-grad);color:var(--ink);font:14px/1.55 var(--f-body);padding-block:0 40px;
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip;background-color:var(--bg);background-image:var(--bg-grad);color:var(--ink);font:14px/1.55 var(--f-body);padding-block:0 40px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
 h1,h2,h3,h4,p{margin:0}
 h1,h2,h3{font-family:var(--f-head);font-weight:400;text-wrap:balance}
 a{color:inherit;text-decoration:none}
+button,a{touch-action:manipulation}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -166,6 +174,8 @@ em,i{font-family:var(--f-serif);font-style:italic;font-weight:400}
 .why dt{font-weight:500;font-size:13px;margin-top:10px}
 .why dd{margin:2px 0 0;color:var(--muted);font-size:12.5px}
 .story .collage{min-height:400px;grid-row:span 2}
+
+.mchips{display:none}
 
 /* perks strip + icon chips */
 .sec-head h2,.about h2{display:flex;align-items:center;gap:10px}
@@ -365,25 +375,66 @@ details p{margin-top:8px;color:var(--muted);font-size:12.5px;max-width:70ch}
   .ritual{grid-template-columns:1fr}
 }
 @media (max-width:760px){
-  .no-m{display:none}
-  .perks{grid-template-columns:1fr 1fr}
-  .hero{min-height:560px;align-items:start;padding:36px 22px;border-radius:24px}
-  .hero-ph{inset:auto 0 0 0;width:100%;height:58%;-webkit-mask-image:linear-gradient(0deg,#000 45%,transparent 100%);mask-image:linear-gradient(0deg,#000 45%,transparent 100%)}
-  .hero-card{display:none}
-  .quote{display:none}
-  .rail>*{flex-basis:62%}
+  body{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+  .no-m,.dsk{display:none!important}
+  .search input,.news input,.sel,.pl select{font-size:16px}
+  /* header: burger | logo | heart + bag, then search and one scrolling chip row */
+  .sh{padding-top:8px}
+  .sh-top{padding-bottom:8px}
+  .sh-top .links{display:none}
+  .sh-top .logo img{height:46px}
+  .glyph{width:40px;height:40px}
+  .sh-top .tools{gap:0}
+  .sh-pills{flex-wrap:wrap;gap:8px;padding-bottom:12px}
+  .sh-pills .search{order:1;flex:1 1 100%;min-width:0}
+  .mchips{order:2;display:flex;flex:1 1 100%;gap:8px;overflow-x:auto;scrollbar-width:none;min-width:0}
+  .mchips::-webkit-scrollbar{display:none}
+  .mchips .pl{flex:none}
+  /* hero: full-bleed photo, white text on top, product card at the bottom */
+  .hero{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:540px;padding:26px 18px 18px;border-radius:22px;color:#fff;background:#6b4d5d}
+  .hero-ph{inset:0;width:100%;height:100%;-webkit-mask-image:none;mask-image:none}
+  .hero-ph img{object-position:center 30%}
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(42,29,37,.58) 0%,rgba(42,29,37,.12) 55%,rgba(42,29,37,.3) 100%)}
+  .hero-txt{max-width:none;justify-items:center;text-align:center;gap:14px}
+  .hero h1{font-size:clamp(1.6rem,7.4vw,2.1rem)}
+  .hero-note{font-size:10.5px;max-width:30ch;margin-inline:auto}
+  .hero .btn-dark{background:#fff;color:var(--plum);border-color:#fff;height:38px}
+  .hero-card{position:relative;right:auto;bottom:auto;width:100%;grid-template-columns:76px 1fr;color:var(--ink)}
+  .hero-card .tile{width:76px;height:76px}
+  /* sections */
+  .sec{margin-top:36px}
+  .sec-head{flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:14px}
+  .quote{display:block;order:3;flex:1 1 100%;max-width:none;text-align:left;font-size:12.5px}
+  .ctrl{display:none}
+  .rail{gap:12px;margin-inline:-14px;padding-inline:14px;scroll-padding-inline:14px}
+  .rail>*{flex-basis:44%}
+  .perks{grid-template-columns:1fr 1fr;gap:10px}
+  .perk{padding:12px;gap:10px;align-items:flex-start}
+  .perk .ico-c{width:34px;height:34px}
+  .about{padding:18px 16px}
   .duo{grid-template-columns:1fr}
+  .guide{padding:18px}
   .collage{min-height:300px}
-  .pop{grid-template-columns:1fr}
-  .story .l{grid-template-columns:1fr}
+  .pop{grid-template-columns:1fr;gap:14px}
+  .pop .tile{aspect-ratio:1/1}
+  .ritual{gap:18px}
+  .play{width:60px;height:60px}
+  .story .l{grid-template-columns:1fr;gap:14px}
+  .story .l .tile{aspect-ratio:16/10}
+  .news{margin-top:36px;padding:26px 16px}
+  .ig-head{margin-top:44px;flex-wrap:wrap}
   .ig{grid-template-columns:repeat(2,1fr)}
-  .foot{padding:24px 20px}
-  .foot .cols{grid-template-columns:repeat(2,1fr)}
-  .banner{grid-template-columns:1fr;border-radius:26px}
-  .banner .l{padding:26px 22px}
+  .foot{padding:22px 18px;gap:20px;min-height:0}
+  .foot .cols{grid-template-columns:1fr 1fr}
+  .foot .logo img{height:96px}
+  .foot-mini{margin-top:36px}
+  .mbox{padding:20px}
+  /* shop */
+  .banner{grid-template-columns:1fr;border-radius:24px;min-height:0}
+  .banner .l{padding:22px 20px}
   .banner .r{min-height:220px;order:-1}
   .banner .r img{-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 26%);mask-image:linear-gradient(0deg,transparent 0,#000 26%)}
-  .cattiles{grid-template-columns:1fr 1fr}
+  .cattiles{grid-template-columns:1fr 1fr;gap:10px}
   .cattile{padding:14px 14px 96px;min-height:150px;justify-content:flex-start}
   .cattile img{right:auto;left:14px;top:auto;bottom:14px;transform:none;width:72px;height:72px}
   .layout{grid-template-columns:1fr}
@@ -391,17 +442,15 @@ details p{margin-top:8px;color:var(--muted);font-size:12.5px;max-width:70ch}
   .filters{position:static;display:none;padding:16px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
   .filters.on{display:grid}
   .grid{gap:12px}
-  .grid .pcard h3{font-size:17px}
-  .sh-top .links{display:none}
-  .sh-top .logo img{height:54px}
-  .sh-pills{flex-wrap:wrap}
-  .sh-pills .search{order:3;flex-basis:100%}
-  .sh-pills .scroll{order:4;flex-basis:100%}
-  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:auto}
+  .grid .pcard{padding:8px 8px 12px}
+  .grid .pcard h3{font-size:16px}
+  /* product page */
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:10px}
   .gal .tile{aspect-ratio:1/1;height:auto}
   .gal .g0{grid-column:span 2;grid-row:auto;aspect-ratio:1/.9}
   .gal .g3{grid-column:span 2;aspect-ratio:2/.9}
   .pdp{grid-template-columns:1fr}
+  .card{padding:18px}
   .trio{grid-template-columns:1fr 1fr}
   .trio .pcard:nth-child(3){display:none}
   .buybar{flex-wrap:wrap;padding:14px 14px 14px 20px}
@@ -414,7 +463,8 @@ details p{margin-top:8px;color:var(--muted);font-size:12.5px;max-width:70ch}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
-
+</head>
+<body>
 <div id="hdr" class="wrap"></div>
 <main id="app" class="wrap"></main>
 <div id="ftr" class="wrap"></div>
@@ -534,14 +584,15 @@ function storeHeader(){
   var onShop=hash==='#shop';
   var opts='<option value="">All skincare</option>'+CATS.map(function(c){return '<option value="'+c+'"'+(cat===c&&!S.special?' selected':'')+'>'+c+'</option>';}).join('');
   var pills=CATS.map(function(c){return '<a class="pl'+(onShop&&cat===c&&!S.special?' on':'')+'" href="#shop" data-go="cat" data-v="'+c+'">'+c+'</a>';}).join('');
+  var mchips='<a class="pl'+(S.special==='new'?' on':'')+'" href="#shop" data-go="new">'+ic('sparkle',14)+'New Arrivals</a><a class="pl'+(S.special==='sale'?' on':'')+'" href="#shop" data-go="sale">'+ic('tag',14)+'Sale</a>'+pills;
   return '<header class="sh"><div class="sh-top">'+
    '<div class="l"><button class="glyph burger" data-act="menu" aria-label="Open menu">'+ic('menu',20)+'</button>'+
    '<nav class="navl" aria-label="Sections"><a href="#home" data-act="home" data-tab="home">'+ic('home',15)+'Home</a><a href="#shop" data-go="all" data-tab="catalog">'+ic('grid',15)+'Catalog</a><a href="#home" data-scroll="best" data-tab="best">'+ic('star',15)+'Bestsellers</a><a href="#home" data-scroll="about" data-tab="about">'+ic('info',15)+'About us</a><button data-act="guide" data-tab="guide">'+ic('sparkle',15)+'Skin guide</button></nav></div>'+LOGO+
    '<div class="r"><div class="links"><a href="#shop" data-act="toast" data-m="Blog goes here">Blogs</a><a href="#shop" data-act="toast" data-m="FAQs go here">FAQs</a></div><div class="tools"><button class="glyph" data-act="favs" aria-label="Favourites">'+ic('heart',18)+'<span class="count fav-count"></span></button><button class="glyph" data-act="cart" aria-label="Cart">'+ic('bag',18)+'<span class="count cart-count"></span></button><button class="glyph no-m" data-act="toast" data-m="Sign in goes here" aria-label="Account">'+ic('user',18)+'</button></div></div></div>'+
-   '<div class="sh-pills"><label class="pl">'+'<select id="catsel" aria-label="Category">'+opts+'</select>'+ic('chev',14)+'</label>'+
-   '<a class="pl'+(S.special==='new'?' on':'')+'" href="#shop" data-go="new">'+ic('sparkle',14)+'New Arrivals</a><a class="pl'+(S.special==='sale'?' on':'')+'" href="#shop" data-go="sale">'+ic('tag',14)+'Sale</a>'+
+   '<div class="sh-pills"><label class="pl dsk">'+'<select id="catsel" aria-label="Category">'+opts+'</select>'+ic('chev',14)+'</label>'+
+   '<a class="pl dsk'+(S.special==='new'?' on':'')+'" href="#shop" data-go="new">'+ic('sparkle',14)+'New Arrivals</a><a class="pl dsk'+(S.special==='sale'?' on':'')+'" href="#shop" data-go="sale">'+ic('tag',14)+'Sale</a>'+
    '<label class="search">'+ic('search',16)+'<input id="q" type="search" placeholder="Search..." value="'+esc(S.q)+'" aria-label="Search products"></label>'+
-   '<div class="scroll">'+pills+'</div></div></header>';
+   '<div class="scroll dsk">'+pills+'</div><div class="mchips">'+mchips+'</div></div></header>';
 }
 
 /* ---------- views ---------- */
@@ -711,7 +762,7 @@ document.addEventListener('click',function(e){
   if(act==='add'){e.stopPropagation();var p=byId(t.dataset.id),sz=t.dataset.sz?(S.size[p.id]||p.sizes[0]):'';addToCart(p.id);toast(p.name+(sz?' ('+sz+')':'')+' added to cart');return;}
   if(act==='buy'){addToCart(t.dataset.id);closeAll();renderCart();openEl('#cart');return;}
   if(act==='cart'){renderCart();openEl('#cart');return;}
-  if(act==='menu'){renderMenu();openEl('#menu');return;}
+  if(act==='menu'){renderMenu();setActive();openEl('#menu');return;}
   if(act==='close'){closeAll();return;}
   if(act==='qty'){var id3=t.dataset.id;S.cart[id3]+=+t.dataset.d;if(S.cart[id3]<=0)delete S.cart[id3];badges();renderCart();return;}
   if(act==='checkout'){toast('Checkout is a demo. Connect your payment provider to go live.');return;}
@@ -752,3 +803,5 @@ window.addEventListener('hashchange',route);
 route();
 })();
 </script>
+</body>
+</html>
